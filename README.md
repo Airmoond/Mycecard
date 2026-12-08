@@ -1,5 +1,7 @@
 # Mycecard
 
+[![GdUnit4 tests](https://github.com/Airmoond/Mycecard/actions/workflows/gdunit-tests.yml/badge.svg?branch=main)](https://github.com/Airmoond/Mycecard/actions/workflows/gdunit-tests.yml)
+
 一款使用 Godot 制作的回合制卡牌冒险游戏。在开局构筑牌组、挑选藏品，沿分支路线挑战敌人，在不期而遇中作出选择，最终迎战 Boss。
 
 ![战斗界面](docs/images/battle.png)
@@ -40,6 +42,19 @@ python tools/project.py release
 
 导出结果保存在 `release/refactor/<run>/`。验证范围、模板配置和发布参数见[开发与构建](docs/current/development.md)。
 
+## 自动化测试
+
+测试使用 GdUnit4，覆盖伤害计算、战斗回合与胜负、整局节点推进、战斗结果与奖励结算，以及 Godot 视口内的卡牌和回合按钮交互。
+
+配置 `GODOT_BIN` 后，在仓库根目录运行全部测试，或只运行战斗集成测试。
+
+```powershell
+python tools/project.py test
+python tools/project.py test --test-dir res://tests/integration/battle
+```
+
+本地无头执行后，JUnit XML 和 HTML 报告位于 `.godot/tools/<run>/gdunit/report_1/`。GitHub Actions 在推送、拉取请求或手动触发时使用 Ubuntu 运行同一命令，报告与日志可在运行详情的 `gdunit4-results` 中下载。详见[测试与开发指南](docs/current/development.md#gdunit4-测试)。
+
 ## 项目结构
 
 | 目录 | 内容 |
@@ -52,6 +67,7 @@ python tools/project.py release
 | `collections/` | 藏品定义、资源与图标 |
 | `ui/` | 共用控件、主题、页面导航和浮层 |
 | `assets/`、`audio/` | 按用途分类的美术、音乐及音效 |
+| `tests/` | GdUnit4 单元测试、集成测试和测试 Fixture |
 | `tools/` | 构建工具、实验入口与固定实验资源 |
 | `docs/` | 玩法、架构、内容编辑和开发说明 |
 | `卡牌标准模型/`、`敌人标准模型/`、`综合数值模型/` | 数值模型、历史基线和独立实验 |
